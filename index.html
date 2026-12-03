@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mrs Rachel Jean | Free Toddler Activities for Moms</title>
+<meta name="description" content="Everything motherhood, made simple and fun. Free toddler crafts, activities and printables from Mrs Rachel Jean.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     SETUP: when your Kit form is ready, paste its form ID below
+     in the <script> at the bottom of this file (KIT_FORM_ID).
+     Until then, the signup boxes say "opening soon".
+     ============================================================ */
+  :root {
+    --cream: #FBF6EE;
+    --linen: #F3EADB;
+    --honey: #C98B3A;
+    --honey-dark: #9E6A26;
+    --sage: #7F8C6A;
+    --ink: #3B2F25;
+    --soft: #6E5F52;
+    --white: #FFFDF9;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    line-height: 1.6;
+    font-size: 17px;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.15; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { padding: 22px 0; border-bottom: 1px solid var(--linen); background: var(--cream); position: sticky; top: 0; z-index: 10; }
+  header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.5rem; font-style: italic; text-decoration: none; }
+  nav { display: flex; gap: 22px; font-size: 0.95rem; }
+  nav a { text-decoration: none; color: var(--soft); }
+  nav a:hover { color: var(--honey-dark); }
+
+  /* Hero */
+  .hero { padding: 80px 0 72px; text-align: center; }
+  .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: var(--sage); font-weight: 700; margin-bottom: 18px; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); max-width: 760px; margin: 0 auto 20px; }
+  .hero h1 em { color: var(--honey-dark); font-weight: 400; }
+  .hero p { max-width: 560px; margin: 0 auto 34px; color: var(--soft); font-size: 1.1rem; }
+  .btn { display: inline-block; background: var(--honey); color: var(--white); padding: 14px 30px; border-radius: 999px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; }
+  .btn:hover { background: var(--honey-dark); }
+
+  /* Featured freebie */
+  .featured { background: var(--linen); border-radius: var(--radius); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 88px; }
+  .featured .tag { display: inline-block; background: var(--white); color: var(--sage); font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
+  .featured h2 { font-size: 2rem; margin-bottom: 12px; }
+  .featured p { color: var(--soft); }
+  .art { aspect-ratio: 4 / 3; border-radius: var(--radius); background:
+      radial-gradient(circle at 30% 35%, #E9C98F 0 14%, transparent 15%),
+      radial-gradient(circle at 68% 60%, #B9C4A3 0 18%, transparent 19%),
+      radial-gradient(circle at 45% 78%, #E3B7A0 0 10%, transparent 11%),
+      var(--white);
+    display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.4rem; color: var(--soft); }
+
+  /* Signup form */
+  .signup { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
+  .signup input { flex: 1 1 220px; padding: 13px 18px; border-radius: 999px; border: 1px solid #DCCDB6; background: var(--white); font-size: 1rem; font-family: inherit; color: var(--ink); }
+  .signup input:focus { outline: 2px solid var(--honey); border-color: transparent; }
+  .form-note { font-size: 0.85rem; color: var(--soft); margin-top: 10px; min-height: 1.2em; }
+
+  /* Library */
+  section.block { margin-bottom: 88px; }
+  .section-head { text-align: center; margin-bottom: 40px; }
+  .section-head h2 { font-size: 2.2rem; margin-bottom: 10px; }
+  .section-head p { color: var(--soft); max-width: 540px; margin: 0 auto; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
+  .card { background: var(--white); border-radius: var(--radius); padding: 28px; border: 1px solid var(--linen); }
+  .card .dot { width: 44px; height: 44px; border-radius: 50%; margin-bottom: 18px; }
+  .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
+  .card p { color: var(--soft); font-size: 0.95rem; }
+  .card .soon { display: inline-block; margin-top: 14px; font-size: 0.8rem; font-weight: 700; color: var(--sage); letter-spacing: 0.06em; text-transform: uppercase; }
+
+  /* About */
+  .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius); background: var(--linen); display: flex; align-items: center; justify-content: center; color: var(--soft); font-style: italic; font-family: 'Fraunces', serif; }
+  .about h2 { font-size: 2.2rem; margin-bottom: 18px; }
+  .about p { color: var(--soft); margin-bottom: 14px; }
+  .about .sign { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.5rem; color: var(--honey-dark); }
+
+  /* Footer */
+  footer { border-top: 1px solid var(--linen); padding: 36px 0; text-align: center; color: var(--soft); font-size: 0.9rem; }
+  footer a { margin: 0 10px; }
+
+  @media (max-width: 760px) {
+    nav { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .featured, .about { grid-template-columns: 1fr; padding: 28px; }
+    .about { padding: 0; }
+    .featured { margin-bottom: 64px; }
+    section.block { margin-bottom: 64px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a href="#" class="logo">Mrs Rachel Jean</a>
+    <nav>
+      <a href="#free">Free activities</a>
+      <a href="#about">About</a>
+      <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Everything motherhood</div>
+    <h1>Toddler days, made <em>simple, slow &amp; fun</em></h1>
+    <p>Easy crafts and activities for little ones, tested on my own toddler. Every printable here is free.</p>
+    <a href="#free" class="btn">Get the free activities</a>
+  </section>
+
+  <section class="featured" id="free">
+    <div>
+      <span class="tag">First freebie &middot; coming soon</span>
+      <h2>The Christmas Toddler Activity Pack</h2>
+      <p>Simple, cozy holiday activities for your little one, ready to print. Pop in your email and I'll send it straight to your inbox.</p>
+      <form class="signup" data-freebie="christmas-pack">
+        <input type="email" name="email_address" placeholder="Your email" required aria-label="Your email">
+        <button type="submit" class="btn">Send it to me</button>
+      </form>
+      <div class="form-note" aria-live="polite"></div>
+    </div>
+    <div class="art">Christmas pack preview</div>
+  </section>
+
+  <section class="block">
+    <div class="section-head">
+      <h2>The free activity library</h2>
+      <p>Every activity from my videos, all in one place. New ones added every week.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="dot" style="background:#E9C98F"></div>
+        <h3>Holiday crafts</h3>
+        <p>Seasonal crafts tiny hands can actually do.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:#B9C4A3"></div>
+        <h3>Nature play</h3>
+        <p>Walks, collections and outdoor finds for little explorers.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:#E3B7A0"></div>
+        <h3>Sensory play</h3>
+        <p>Simple bins and textures made from things you already have.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+      <div class="card">
+        <div class="dot" style="background:#D9C7E0"></div>
+        <h3>Daily rhythms</h3>
+        <p>Gentle routines that make the day flow easier for both of you.</p>
+        <span class="soon">Coming soon</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="portrait">Your photo here</div>
+    <div>
+      <h2>Hi, I'm Rachel</h2>
+      <p>I've wanted to be a mom since I was four years old. I spent my childhood mothering a whole crew of baby dolls, with real strollers and real car seats.</p>
+      <p>At 18 I started working in daycare, then became a career nanny, and then went straight into marriage and motherhood of my own. Now I'm home with my toddler, and this is my life's dream.</p>
+      <p>I'm here to make motherhood fun, enjoyable and a whole lot easier, starting with simple things to do with your little one today.</p>
+      <p class="sign">Rachel Jean</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> <a href="#free">Free activities</a> <a href="#about">About</a></p>
+    <p style="margin-top:12px">&copy; 2026 Mrs Rachel Jean</p>
+  </div>
+</footer>
+
+<script>
+  // ============================================================
+  // SETUP: paste your Kit form ID between the quotes, e.g. "1234567".
+  // Find it in Kit: Grow > Landing Pages & Forms > your form > the
+  // number in the page address. Leave empty until Kit is ready.
+  // ============================================================
+  const KIT_FORM_ID = "";
+
+  document.querySelectorAll('.signup').forEach(form => {
+    const note = form.nextElementSibling;
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      if (!KIT_FORM_ID) {
+        note.textContent = "Downloads are opening very soon. Check back in a few days!";
+        return;
+      }
+      const btn = form.querySelector('button');
+      btn.disabled = true;
+      note.textContent = "Sending...";
+      try {
+        const res = await fetch(`https://app.kit.com/forms/${KIT_FORM_ID}/subscriptions`, {
+          method: 'POST',
+          headers: { 'Accept': 'application/json' },
+          body: new FormData(form)
+        });
+        if (!res.ok) throw new Error();
+        note.textContent = "Check your inbox! Your printable is on its way.";
+        form.reset();
+      } catch {
+        note.textContent = "Something went wrong. Please try again.";
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  });
+</script>
+</body>
+</html>
