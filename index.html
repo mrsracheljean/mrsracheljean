@@ -7,23 +7,26 @@
 <meta name="description" content="Everything motherhood, made simple and fun. Free toddler crafts, activities and printables from Mrs Rachel Jean.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,800;1,9..144,500;1,9..144,800&family=DM+Sans:wght@400;500;700&family=Dancing+Script:wght@600&display=swap" rel="stylesheet">
 <style>
   /* ============================================================
-     SETUP: when your Kit form is ready, paste its form ID below
-     in the <script> at the bottom of this file (KIT_FORM_ID).
+     SETUP: when your Kit form is ready, paste its form ID into
+     KIT_FORM_ID in the <script> at the bottom of this file.
      Until then, the signup boxes say "opening soon".
      ============================================================ */
   :root {
-    --cream: #FBF6EE;
-    --linen: #F3EADB;
-    --honey: #C98B3A;
-    --honey-dark: #9E6A26;
-    --sage: #7F8C6A;
-    --ink: #3B2F25;
-    --soft: #6E5F52;
-    --white: #FFFDF9;
-    --radius: 18px;
+    --cream: #E4F1DF;
+    --leaf: #3F7D54;
+    --tomato: #9ED4F2;
+    --tomato-dark: #2F86B8;
+    --pink: #FF8DB3;
+    --butter: #FFC61A;
+    --kelly: #0F9D48;
+    --sky: #4FC3F7;
+    --ink: #2B1E1A;
+    --soft: #5C4A42;
+    --white: #FFFFFF;
+    --radius: 22px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -34,75 +37,150 @@
     line-height: 1.6;
     font-size: 17px;
   }
-  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 600; line-height: 1.15; }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 800; line-height: 1.08; }
   a { color: inherit; }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Gingham pattern helper */
+  .gingham-red {
+    background-color: #fff;
+    background-image:
+      linear-gradient(90deg, rgba(63,125,84,.30) 50%, transparent 50%),
+      linear-gradient(rgba(63,125,84,.30) 50%, transparent 50%);
+    background-size: 28px 28px;
+  }
+  .gingham-pink {
+    background-color: #fff;
+    background-image:
+      linear-gradient(90deg, rgba(255,141,179,.7) 50%, transparent 50%),
+      linear-gradient(rgba(255,141,179,.7) 50%, transparent 50%);
+    background-size: 22px 22px;
+  }
+
+  /* Marquee ticker */
+  .ticker { background: var(--tomato); color: var(--white); overflow: hidden; white-space: nowrap; font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; border-bottom: 3px solid var(--ink); }
+  .ticker-track { display: inline-block; padding: 10px 0; animation: scroll 28s linear infinite; }
+  .ticker span { margin: 0 22px; }
+  @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
 
   /* Header */
-  header { padding: 22px 0; border-bottom: 1px solid var(--linen); background: var(--cream); position: sticky; top: 0; z-index: 10; }
+  header { padding: 18px 0; background: var(--leaf); color: var(--white); border-bottom: 3px solid var(--ink); position: sticky; top: 0; z-index: 10; }
   header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-  .logo { font-family: 'Fraunces', serif; font-size: 1.5rem; font-style: italic; text-decoration: none; }
-  nav { display: flex; gap: 22px; font-size: 0.95rem; }
-  nav a { text-decoration: none; color: var(--soft); }
-  nav a:hover { color: var(--honey-dark); }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.7rem; font-style: italic; font-weight: 800; text-decoration: none; color: var(--white); }
+  .logo { display: flex; align-items: center; gap: 10px; }
+  .logo .house { width: 58px; height: auto; flex-shrink: 0; }
+  .footer-logo { display: inline-flex; flex-direction: column; align-items: center; margin-bottom: 22px; }
+  .footer-logo .house { width: 120px; height: auto; margin-bottom: 8px; }
+  .footer-logo .name { font-family: 'Fraunces', serif; font-weight: 800; font-size: 2.4rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1; }
+  .footer-logo .tagline { font-family: 'Dancing Script', cursive; font-weight: 600; font-size: 2rem; margin-top: 6px; }
+  nav { display: flex; gap: 24px; font-weight: 700; font-size: 0.95rem; }
+  nav a { text-decoration: none; }
+  nav a:hover { color: var(--butter); }
+
+  /* Buttons */
+  .btn { display: inline-block; background: var(--tomato); color: var(--ink); padding: 14px 30px; border-radius: 999px; text-decoration: none; font-weight: 700; border: 3px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); cursor: pointer; font-size: 1rem; font-family: inherit; transition: transform .12s, box-shadow .12s; }
+  .btn:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+  .btn:disabled { opacity: .6; cursor: wait; }
+
+  /* Stickers */
+  .sticker { position: absolute; font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; text-align: center; border: 3px solid var(--ink); border-radius: 50%; display: flex; align-items: center; justify-content: center; line-height: 1.05; box-shadow: 3px 3px 0 var(--ink); }
 
   /* Hero */
-  .hero { padding: 80px 0 72px; text-align: center; }
-  .eyebrow { text-transform: uppercase; letter-spacing: 0.16em; font-size: 0.8rem; color: var(--sage); font-weight: 700; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); max-width: 760px; margin: 0 auto 20px; }
-  .hero h1 em { color: var(--honey-dark); font-weight: 400; }
-  .hero p { max-width: 560px; margin: 0 auto 34px; color: var(--soft); font-size: 1.1rem; }
-  .btn { display: inline-block; background: var(--honey); color: var(--white); padding: 14px 30px; border-radius: 999px; text-decoration: none; font-weight: 700; border: none; cursor: pointer; font-size: 1rem; font-family: inherit; }
-  .btn:hover { background: var(--honey-dark); }
+  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 32px; align-items: center; padding: 72px 0 88px; }
+  .eyebrow { display: inline-block; background: var(--white); color: var(--leaf); border: 2px solid var(--ink); border-radius: 999px; padding: 6px 16px; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 22px; }
+  .hero h1 { font-size: clamp(2.8rem, 7vw, 5rem); margin-bottom: 22px; }
+  .hero h1 em { color: var(--leaf); font-style: italic; }
+  .hero p { max-width: 500px; margin-bottom: 34px; color: var(--soft); font-size: 1.15rem; }
+
+  /* Bubbles */
+  .bubbles { position: relative; width: 380px; height: 400px; justify-self: center; }
+  .bubble { position: absolute; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; line-height: 1.05; font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; color: var(--ink);
+    background: radial-gradient(circle at 50% 55%, rgba(255,255,255,0) 55%, rgba(255,255,255,.28) 72%, rgba(255,255,255,.7) 100%);
+    box-shadow:
+      inset 10px -12px 24px rgba(120,200,255,.40),
+      inset -12px 12px 24px rgba(255,140,190,.32),
+      inset 0 -8px 16px rgba(255,220,120,.35),
+      inset 0 0 10px rgba(255,255,255,.7),
+      0 8px 18px rgba(43,30,26,.07);
+    animation: float 7s ease-in-out infinite; }
+  .bubble::before { content: ''; position: absolute; inset: 0; border-radius: 50%; padding: 2px;
+    background: conic-gradient(from 200deg, #ff9ac8, #ffe58a, #9ff0c8, #8fd3ff, #c7a6ff, #ff9ac8);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); mask-composite: exclude; opacity: .8; }
+  .bubble::after { content: ''; position: absolute; top: 11%; left: 17%; width: 30%; height: 17%; border-radius: 50%;
+    background: radial-gradient(ellipse, rgba(255,255,255,.95), rgba(255,255,255,0) 70%); transform: rotate(-38deg); }
+  .bubble span { position: relative; z-index: 1; }
+  .b1 { width: 146px; height: 146px; left: 70px; top: 196px; font-size: 1.15rem; animation-duration: 7.5s; }
+  .b2 { width: 126px; height: 126px; left: 214px; top: 104px; font-size: 1.05rem; animation-duration: 8.5s; animation-delay: -2s; }
+  .b3 { width: 108px; height: 108px; left: 104px; top: 20px; font-size: 0.98rem; animation-duration: 6.8s; animation-delay: -4s; }
+  .b4 { width: 70px; height: 70px; left: 280px; top: 0; font-size: 0.95rem; animation-duration: 9s; animation-delay: -1s; }
+  .b5 { width: 30px; height: 30px; left: 34px; top: 318px; animation-duration: 5.5s; animation-delay: -3s; }
+  .b6 { width: 20px; height: 20px; left: 222px; top: 250px; animation-duration: 6s; animation-delay: -1.5s; }
+  @keyframes float { 0%, 100% { translate: 0 0; } 33% { translate: 5px -12px; } 66% { translate: -4px -6px; } }
+  @media (prefers-reduced-motion: reduce) { .bubble { animation: none; } }
+  .wand { position: absolute; left: -40px; bottom: -58px; width: 88px; transform: rotate(32deg); transform-origin: 50% 80%; filter: drop-shadow(0 6px 8px rgba(43,30,26,.15)); }
 
   /* Featured freebie */
-  .featured { background: var(--linen); border-radius: var(--radius); padding: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; margin-bottom: 88px; }
-  .featured .tag { display: inline-block; background: var(--white); color: var(--sage); font-size: 0.8rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; margin-bottom: 14px; }
-  .featured h2 { font-size: 2rem; margin-bottom: 12px; }
+  .featured { border: 3px solid var(--ink); border-radius: var(--radius); overflow: hidden; display: grid; grid-template-columns: 1.1fr 0.9fr; margin-bottom: 96px; box-shadow: 8px 8px 0 var(--ink); background: var(--white); }
+  .featured .copy { padding: 48px; }
+  .featured .tag { display: inline-block; background: var(--kelly); color: var(--white); font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 999px; margin-bottom: 16px; letter-spacing: 0.05em; }
+  .featured h2 { font-size: 2.3rem; margin-bottom: 14px; }
   .featured p { color: var(--soft); }
-  .art { aspect-ratio: 4 / 3; border-radius: var(--radius); background:
-      radial-gradient(circle at 30% 35%, #E9C98F 0 14%, transparent 15%),
-      radial-gradient(circle at 68% 60%, #B9C4A3 0 18%, transparent 19%),
-      radial-gradient(circle at 45% 78%, #E3B7A0 0 10%, transparent 11%),
-      var(--white);
-    display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.4rem; color: var(--soft); }
+  .featured .art { position: relative; border-left: 3px solid var(--ink); min-height: 320px; }
+  .featured .art .sticker { width: 170px; height: 170px; background: var(--white); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-size: 1.35rem; color: var(--tomato-dark); }
 
   /* Signup form */
-  .signup { display: flex; gap: 10px; margin-top: 22px; flex-wrap: wrap; }
-  .signup input { flex: 1 1 220px; padding: 13px 18px; border-radius: 999px; border: 1px solid #DCCDB6; background: var(--white); font-size: 1rem; font-family: inherit; color: var(--ink); }
-  .signup input:focus { outline: 2px solid var(--honey); border-color: transparent; }
-  .form-note { font-size: 0.85rem; color: var(--soft); margin-top: 10px; min-height: 1.2em; }
+  .signup { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .signup input { flex: 1 1 220px; padding: 13px 18px; border-radius: 999px; border: 3px solid var(--ink); background: var(--cream); font-size: 1rem; font-family: inherit; color: var(--ink); }
+  .signup input:focus { outline: 3px solid var(--butter); outline-offset: 2px; }
+  .form-note { font-size: 0.9rem; color: var(--soft); margin-top: 12px; min-height: 1.2em; font-weight: 500; }
 
   /* Library */
-  section.block { margin-bottom: 88px; }
-  .section-head { text-align: center; margin-bottom: 40px; }
-  .section-head h2 { font-size: 2.2rem; margin-bottom: 10px; }
+  section.block { margin-bottom: 96px; }
+  .section-head { text-align: center; margin-bottom: 44px; }
+  .section-head h2 { font-size: 2.6rem; margin-bottom: 10px; }
+  .section-head h2 em { color: var(--kelly); font-style: italic; }
   .section-head p { color: var(--soft); max-width: 540px; margin: 0 auto; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 22px; }
-  .card { background: var(--white); border-radius: var(--radius); padding: 28px; border: 1px solid var(--linen); }
-  .card .dot { width: 44px; height: 44px; border-radius: 50%; margin-bottom: 18px; }
-  .card h3 { font-size: 1.25rem; margin-bottom: 8px; }
-  .card p { color: var(--soft); font-size: 0.95rem; }
-  .card .soon { display: inline-block; margin-top: 14px; font-size: 0.8rem; font-weight: 700; color: var(--sage); letter-spacing: 0.06em; text-transform: uppercase; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 24px; }
+  .card { border-radius: var(--radius); padding: 28px; border: 3px solid var(--ink); box-shadow: 5px 5px 0 var(--ink); transition: transform .15s; }
+  .card:hover { transform: rotate(-1.5deg) translateY(-4px); }
+  .card .emoji { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+  .card h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .card p { font-size: 0.97rem; }
+  .card .soon { display: inline-block; margin-top: 16px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+  .c1 { background: var(--butter); }
+  .c2 { background: #6FD394; }
+  .c3 { background: var(--pink); }
+  .c4 { background: var(--sky); }
 
   /* About */
-  .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; }
-  .portrait { aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius); background: var(--linen); display: flex; align-items: center; justify-content: center; color: var(--soft); font-style: italic; font-family: 'Fraunces', serif; }
-  .about h2 { font-size: 2.2rem; margin-bottom: 18px; }
+  .about { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; align-items: center; }
+  .portrait-wrap { position: relative; }
+  .portrait { aspect-ratio: 4 / 5; border-radius: 220px 220px var(--radius) var(--radius); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-style: italic; font-size: 1.2rem; box-shadow: 8px 8px 0 var(--ink); }
+  .portrait span { background: var(--white); padding: 8px 16px; border-radius: 999px; border: 2px solid var(--ink); }
+  .portrait-wrap .sticker { width: 118px; height: 118px; background: var(--tomato); color: var(--ink); bottom: -24px; right: -18px; transform: rotate(12deg); font-size: 1rem; }
+  .about h2 { font-size: 2.6rem; margin-bottom: 18px; }
+  .about h2 em { color: var(--tomato-dark); font-style: italic; }
   .about p { color: var(--soft); margin-bottom: 14px; }
-  .about .sign { font-family: 'Fraunces', serif; font-style: italic; font-size: 1.5rem; color: var(--honey-dark); }
+  .about .sign { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; font-size: 1.7rem; color: var(--tomato-dark); }
 
   /* Footer */
-  footer { border-top: 1px solid var(--linen); padding: 36px 0; text-align: center; color: var(--soft); font-size: 0.9rem; }
-  footer a { margin: 0 10px; }
+  footer { border-top: 3px solid var(--ink); background: var(--leaf); color: var(--white); padding: 44px 0; text-align: center; }
+  footer .big { font-family: 'Fraunces', serif; font-style: italic; font-weight: 800; font-size: 2rem; margin-bottom: 14px; }
+  footer a { margin: 0 10px; font-weight: 700; }
+  footer small { display: block; margin-top: 14px; opacity: .85; }
 
-  @media (max-width: 760px) {
+  @media (max-width: 780px) {
     nav { display: none; }
-    .hero { padding: 56px 0 48px; }
-    .featured, .about { grid-template-columns: 1fr; padding: 28px; }
-    .about { padding: 0; }
-    .featured { margin-bottom: 64px; }
-    section.block { margin-bottom: 64px; }
+    .hero { grid-template-columns: 1fr; padding: 48px 0 64px; text-align: center; }
+    .hero p { margin-left: auto; margin-right: auto; }
+    .bubbles { transform: scale(.82); margin: -30px auto -40px; }
+    .featured { grid-template-columns: 1fr; }
+    .featured .copy { padding: 30px; }
+    .featured .art { border-left: none; border-top: 3px solid var(--ink); min-height: 220px; }
+    .about { grid-template-columns: 1fr; gap: 48px; }
+    section.block, .featured { margin-bottom: 72px; }
   }
 </style>
 </head>
@@ -110,7 +188,7 @@
 
 <header>
   <div class="wrap">
-    <a href="#" class="logo">Mrs Rachel Jean</a>
+    <a href="#" class="logo"><svg class="house" viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M80 22c2-5 7-5 6-10s4-6 4-9"/><path d="M76 34V20h9v22"/><path d="M18 46 54 14l38 32"/><path d="M26 40v38h58V40"/><path d="M48 78V58a7 7 0 0 1 14 0v20"/><circle cx="59" cy="68" r="1" fill="currentColor"/><rect x="31" y="50" width="12" height="12" rx="1.5"/><path d="M37 50v12M31 56h12"/><rect x="67" y="50" width="12" height="12" rx="1.5"/><path d="M73 50v12M67 56h12"/><path d="M55 37c-2.2-2.6-6-1-4.6 1.8.8 1.6 4.6 4.4 4.6 4.4s3.8-2.8 4.6-4.4C61 36 57.2 34.4 55 37z" fill="currentColor" stroke="none"/><path d="M10 78V73.6"/><circle cx="10" cy="71" r="2.6"/><circle cx="10" cy="71" r=".8" fill="currentColor"/><path d="M16 78V70.6"/><circle cx="16" cy="68" r="2.6"/><circle cx="16" cy="68" r=".8" fill="currentColor"/><path d="M22 78V73.6"/><circle cx="22" cy="71" r="2.6"/><circle cx="22" cy="71" r=".8" fill="currentColor"/><path d="M90 78V73.6"/><circle cx="90" cy="71" r="2.6"/><circle cx="90" cy="71" r=".8" fill="currentColor"/><path d="M96 78V70.6"/><circle cx="96" cy="68" r="2.6"/><circle cx="96" cy="68" r=".8" fill="currentColor"/><path d="M102 78V73.6"/><circle cx="102" cy="71" r="2.6"/><circle cx="102" cy="71" r=".8" fill="currentColor"/><path d="M13 78c0-3 2-4 3-4M19 78c0-3-2-4-3-4M93 78c0-3 2-4 3-4M99 78c0-3-2-4-3-4"/><path d="M4 78h112"/></svg><span>Mrs Rachel Jean</span></a>
     <nav>
       <a href="#free">Free activities</a>
       <a href="#about">About</a>
@@ -122,52 +200,78 @@
 <main class="wrap">
 
   <section class="hero">
-    <div class="eyebrow">Everything motherhood</div>
-    <h1>Toddler days, made <em>simple, slow &amp; fun</em></h1>
-    <p>Easy crafts and activities for little ones, tested on my own toddler. Every printable here is free.</p>
-    <a href="#free" class="btn">Get the free activities</a>
+    <div class="hero-copy">
+      <div class="eyebrow">Everything motherhood</div>
+      <h1>Let's play, <em>mama</em></h1>
+      <p>Easy crafts and activities for little ones, tested on my own toddler. Every single printable here is free.</p>
+      <a href="#free" class="btn">Grab the free activities</a>
+    </div>
+    <div class="bubbles" aria-hidden="true">
+      <svg class="wand" viewBox="0 0 80 170">
+        <defs>
+          <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB8D4"/><stop offset=".55" stop-color="#F0679E"/><stop offset="1" stop-color="#C23F74"/></linearGradient>
+          <linearGradient id="stick" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#FFB8D4"/><stop offset=".45" stop-color="#F0679E"/><stop offset="1" stop-color="#B8386A"/></linearGradient>
+          <radialGradient id="film" cx=".45" cy=".4" r=".6"><stop offset=".6" stop-color="#fff" stop-opacity=".05"/><stop offset=".85" stop-color="#9FD8FF" stop-opacity=".35"/><stop offset="1" stop-color="#FF9AC8" stop-opacity=".45"/></radialGradient>
+        </defs>
+        <circle cx="40" cy="36" r="25" fill="url(#film)"/>
+        <circle cx="40" cy="36" r="29.5" fill="none" stroke="#C23F74" stroke-width="2.5" stroke-dasharray="2.5 3.5"/>
+        <circle cx="40" cy="36" r="25" fill="none" stroke="url(#ring)" stroke-width="8"/>
+        <path d="M21 25a24 24 0 0 1 20-13" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="2.5" stroke-linecap="round"/>
+        <rect x="36.5" y="60" width="7" height="10" fill="url(#stick)"/>
+        <rect x="34.5" y="66" width="11" height="98" rx="5.5" fill="url(#stick)"/>
+        <path d="M38 74v82" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+      <div class="bubble b1"><span>100%<br>free!</span></div>
+      <div class="bubble b2"><span>Toddler<br>tested</span></div>
+      <div class="bubble b3"><span>Made<br>at home</span></div>
+      <div class="bubble b4"><span>Pop!</span></div>
+      <div class="bubble b5"></div>
+      <div class="bubble b6"></div>
+    </div>
   </section>
 
   <section class="featured" id="free">
-    <div>
-      <span class="tag">First freebie &middot; coming soon</span>
+    <div class="copy">
+      <span class="tag">🎄 First freebie · coming soon</span>
       <h2>The Christmas Toddler Activity Pack</h2>
-      <p>Simple, cozy holiday activities for your little one, ready to print. Pop in your email and I'll send it straight to your inbox.</p>
-      <form class="signup" data-freebie="christmas-pack">
+      <p>Cozy, simple holiday activities your little one can actually do. Pop in your email and it lands straight in your inbox.</p>
+      <form class="signup">
         <input type="email" name="email_address" placeholder="Your email" required aria-label="Your email">
-        <button type="submit" class="btn">Send it to me</button>
+        <button type="submit" class="btn">Send it to me!</button>
       </form>
       <div class="form-note" aria-live="polite"></div>
     </div>
-    <div class="art">Christmas pack preview</div>
+    <div class="art gingham-red">
+      <div class="sticker">Ho ho<br>ho-ld still,<br>glitter!</div>
+    </div>
   </section>
 
   <section class="block">
     <div class="section-head">
-      <h2>The free activity library</h2>
-      <p>Every activity from my videos, all in one place. New ones added every week.</p>
+      <h2>The free <em>activity library</em></h2>
+      <p>Every activity from my videos, all in one place. Print it, do it, and make a happy mess.</p>
     </div>
     <div class="grid">
-      <div class="card">
-        <div class="dot" style="background:#E9C98F"></div>
+      <div class="card c1">
+        <span class="emoji">🎨</span>
         <h3>Holiday crafts</h3>
         <p>Seasonal crafts tiny hands can actually do.</p>
         <span class="soon">Coming soon</span>
       </div>
-      <div class="card">
-        <div class="dot" style="background:#B9C4A3"></div>
+      <div class="card c2">
+        <span class="emoji">🌲</span>
         <h3>Nature play</h3>
         <p>Walks, collections and outdoor finds for little explorers.</p>
         <span class="soon">Coming soon</span>
       </div>
-      <div class="card">
-        <div class="dot" style="background:#E3B7A0"></div>
+      <div class="card c3">
+        <span class="emoji">🫧</span>
         <h3>Sensory play</h3>
         <p>Simple bins and textures made from things you already have.</p>
         <span class="soon">Coming soon</span>
       </div>
-      <div class="card">
-        <div class="dot" style="background:#D9C7E0"></div>
+      <div class="card c4">
+        <span class="emoji">☀️</span>
         <h3>Daily rhythms</h3>
         <p>Gentle routines that make the day flow easier for both of you.</p>
         <span class="soon">Coming soon</span>
@@ -176,13 +280,16 @@
   </section>
 
   <section class="block about" id="about">
-    <div class="portrait">Your photo here</div>
+    <div class="portrait-wrap">
+      <div class="portrait gingham-pink"><span>Your photo here</span></div>
+      <div class="sticker">Dream<br>job</div>
+    </div>
     <div>
-      <h2>Hi, I'm Rachel</h2>
+      <h2>Hi, I'm <em>Rachel</em></h2>
       <p>I've wanted to be a mom since I was four years old. I spent my childhood mothering a whole crew of baby dolls, with real strollers and real car seats.</p>
-      <p>At 18 I started working in daycare, then became a career nanny, and then went straight into marriage and motherhood of my own. Now I'm home with my toddler, and this is my life's dream.</p>
+      <p>At 18 I started working in daycare, then became a career nanny, and then went straight into marriage and motherhood of my own. Now I'm home with my toddler, living my life's dream.</p>
       <p>I'm here to make motherhood fun, enjoyable and a whole lot easier, starting with simple things to do with your little one today.</p>
-      <p class="sign">Rachel Jean</p>
+      <p class="sign">xo, Mrs. Rachel Jean</p>
     </div>
   </section>
 
@@ -190,8 +297,9 @@
 
 <footer>
   <div class="wrap">
+    <div class="footer-logo"><svg class="house" viewBox="0 0 120 84" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M80 22c2-5 7-5 6-10s4-6 4-9"/><path d="M76 34V20h9v22"/><path d="M18 46 54 14l38 32"/><path d="M26 40v38h58V40"/><path d="M48 78V58a7 7 0 0 1 14 0v20"/><circle cx="59" cy="68" r="1" fill="currentColor"/><rect x="31" y="50" width="12" height="12" rx="1.5"/><path d="M37 50v12M31 56h12"/><rect x="67" y="50" width="12" height="12" rx="1.5"/><path d="M73 50v12M67 56h12"/><path d="M55 37c-2.2-2.6-6-1-4.6 1.8.8 1.6 4.6 4.4 4.6 4.4s3.8-2.8 4.6-4.4C61 36 57.2 34.4 55 37z" fill="currentColor" stroke="none"/><path d="M10 78V73.6"/><circle cx="10" cy="71" r="2.6"/><circle cx="10" cy="71" r=".8" fill="currentColor"/><path d="M16 78V70.6"/><circle cx="16" cy="68" r="2.6"/><circle cx="16" cy="68" r=".8" fill="currentColor"/><path d="M22 78V73.6"/><circle cx="22" cy="71" r="2.6"/><circle cx="22" cy="71" r=".8" fill="currentColor"/><path d="M90 78V73.6"/><circle cx="90" cy="71" r="2.6"/><circle cx="90" cy="71" r=".8" fill="currentColor"/><path d="M96 78V70.6"/><circle cx="96" cy="68" r="2.6"/><circle cx="96" cy="68" r=".8" fill="currentColor"/><path d="M102 78V73.6"/><circle cx="102" cy="71" r="2.6"/><circle cx="102" cy="71" r=".8" fill="currentColor"/><path d="M13 78c0-3 2-4 3-4M19 78c0-3-2-4-3-4M93 78c0-3 2-4 3-4M99 78c0-3-2-4-3-4"/><path d="M4 78h112"/></svg><span class="name">Mrs Rachel Jean</span><span class="tagline">Cozy play at home</span></div>
     <p><a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> <a href="#free">Free activities</a> <a href="#about">About</a></p>
-    <p style="margin-top:12px">&copy; 2026 Mrs Rachel Jean</p>
+    <small>&copy; 2026 Mrs Rachel Jean</small>
   </div>
 </footer>
 
