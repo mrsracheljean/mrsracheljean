@@ -149,8 +149,8 @@
   .featured h2 { font-size: clamp(2.1rem, 4.4vw, 3rem); margin-bottom: 6px; }
   .featured .sub { font-family: 'Caveat', cursive; font-size: 1.5rem; color: var(--tomato); display: block; }
   .featured p { color: var(--soft); }
-  .picks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
-  @media (max-width: 1040px) and (min-width: 821px) { .picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .pick:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 12px); } }
+  .picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; max-width: 860px; margin: 0 auto; }
+  @media (min-width: 821px) { .pick:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 14px); } }
   .pick { background: #fff; border: 2.5px solid var(--ink); border-radius: 14px; box-shadow: 4px 5px 0 var(--ink); display: flex; flex-direction: column; overflow: hidden; }
   .pick .shot { background: radial-gradient(ellipse at 50% 62%, #fff 0 38%, var(--sage) 75%); border-bottom: 2.5px solid var(--ink); height: 300px; display: flex; align-items: center; justify-content: center; padding: 14px; }
   .pick .shot img { max-width: 100%; max-height: 100%; height: auto; filter: drop-shadow(0 10px 10px rgba(58,42,32,.18)); }
@@ -227,6 +227,20 @@
             <a class="btn welcome-back" href="/printables/little-paper-christmas-village-03-christmas-tree-treat-box.pdf" download hidden>Download the tree</a>
           </div>
         </article>
+        <article class="pick">
+          <div class="shot"><img src="townhouse-3d.png" alt="The finished Christmas Townhouse, colored in and built: a tall three-story white paper house with a pink shingled roof, two chimneys, tall golden windows, garlands with red bows and a red front door with a wreath" loading="lazy"></div>
+          <div class="body">
+            <span class="no">No. 4</span>
+            <h3>The Christmas Townhouse</h3>
+            <p>A tall three-story house with a pink shingled roof, garlands with red bows and cut-out windows that glow over a battery tea light. About 7 inches tall.</p>
+            <form class="signup">
+              <input type="email" name="email_address" placeholder="Your email" required aria-label="Your email for the Christmas Townhouse">
+              <button type="submit" class="btn">Send me the townhouse</button>
+            </form>
+            <div class="form-note" aria-live="polite"></div>
+            <a class="btn welcome-back" href="/printables/little-paper-christmas-village-04-christmas-townhouse.pdf" download hidden>Download the townhouse</a>
+          </div>
+        </article>
       </div>
       <p class="feat-foot">Sign up once and every printable in my library is yours ♡</p>
     </div>
@@ -276,7 +290,7 @@
           <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#3A2A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24L18 12l13 12v16H5z" fill="#E9A7A0"/><path d="M14 40v-8h8v8" fill="#FFFBF0"/><path d="M2 44h30" stroke="#3F7D54" stroke-dasharray="3 3"/><circle cx="35" cy="33" r="3.5" fill="#E2A93B"/><circle cx="44" cy="33" r="3.5" fill="#E2A93B"/><path d="M36.5 30L45 11M42.5 30L34 11"/></svg>
           <h3>Cut and build</h3>
           <p>Printable paper houses, villages and playthings to color, cut out and build together.</p>
-          <a class="soon" href="#free">the church, train and tree →</a>
+          <a class="soon" href="#free">see the whole village →</a>
         </div>
       </div>
       <div class="card c3">
