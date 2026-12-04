@@ -128,7 +128,9 @@
   .featured h2 { font-size: 2.3rem; margin-bottom: 14px; }
   .featured p { color: var(--soft); }
   .featured .art { position: relative; border-left: 3px solid var(--ink); min-height: 320px; }
-  .featured .art .sticker { width: 170px; height: 170px; background: var(--white); top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(-8deg); font-size: 1.35rem; color: var(--tomato-dark); }
+  .featured .art { display: flex; align-items: center; justify-content: center; padding: 28px; }
+  .featured .art .freebie-img { width: 100%; max-width: 440px; height: auto; border: 3px solid var(--ink); border-radius: 12px; box-shadow: 5px 5px 0 var(--ink); transform: rotate(-2deg); background: #fff; }
+  .featured .art .sticker { width: 112px; height: 112px; background: var(--butter); bottom: 14px; right: 14px; transform: rotate(10deg); font-size: 0.95rem; color: var(--ink); }
 
   /* Signup form */
   .signup { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
@@ -149,6 +151,7 @@
   .card h3 { font-size: 1.4rem; margin-bottom: 8px; }
   .card p { font-size: 0.97rem; }
   .card .soon { display: inline-block; margin-top: 16px; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; background: var(--white); border: 2px solid var(--ink); border-radius: 999px; padding: 4px 12px; }
+  .card a.soon { text-decoration: none; }
   .c1 { background: var(--butter); }
   .c2 { background: #6FD394; }
   .c3 { background: var(--pink); }
@@ -232,9 +235,9 @@
 
   <section class="featured" id="free">
     <div class="copy">
-      <span class="tag">🎄 First freebie · coming soon</span>
-      <h2>The Christmas Toddler Activity Pack</h2>
-      <p>Cozy, simple holiday activities your little one can actually do. Pop in your email and it lands straight in your inbox.</p>
+      <span class="tag">🎄 Free printable · The Little Paper Christmas Village No. 1</span>
+      <h2>The Steeple Church</h2>
+      <p>A paper church to color, build and light up. Doors that open, windows that glow over a battery tea light, and a tall clock-tower steeple. Color it together, build it together, and start your own little village. Pop in your email and it lands straight in your inbox.</p>
       <form class="signup">
         <input type="email" name="email_address" placeholder="Your email" required aria-label="Your email">
         <button type="submit" class="btn">Send it to me!</button>
@@ -242,7 +245,8 @@
       <div class="form-note" aria-live="polite"></div>
     </div>
     <div class="art gingham-red">
-      <div class="sticker">Ho ho<br>ho-ld still,<br>glitter!</div>
+      <img class="freebie-img" src="steeple-church-preview.jpg" alt="Cover of The Little Paper Christmas Village, No. 1: The Steeple Church, showing a line-drawn church with a tall clock-tower steeple" loading="lazy">
+      <div class="sticker">More<br>buildings<br>coming!</div>
     </div>
   </section>
 
@@ -255,8 +259,8 @@
       <div class="card c1">
         <span class="emoji">🎨</span>
         <h3>Holiday crafts</h3>
-        <p>Seasonal crafts tiny hands can actually do.</p>
-        <span class="soon">Coming soon</span>
+        <p>Seasonal crafts tiny hands can actually do. First up: the paper Christmas village.</p>
+        <a class="soon" href="#free">Get the Steeple Church</a>
       </div>
       <div class="card c2">
         <span class="emoji">🌲</span>
@@ -329,7 +333,7 @@
           body: new FormData(form)
         });
         if (!res.ok) throw new Error();
-        note.textContent = "Check your inbox! Your printable is on its way.";
+        note.textContent = "Check your inbox! Click the button in the email and your church downloads right away.";
         form.reset();
       } catch {
         note.textContent = "Something went wrong. Please try again.";
