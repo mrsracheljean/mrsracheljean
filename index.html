@@ -31,6 +31,7 @@
     --radius: 18px;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; min-width: 0; }
+  [hidden] { display: none !important; }
   html { scroll-behavior: smooth; scroll-padding-top: 90px; }
   body {
     font-family: 'Nunito', sans-serif;
@@ -153,6 +154,10 @@
   .form-note { font-size: .95rem; color: var(--leaf-dark); margin-top: 12px; min-height: 1.2em; font-weight: 600; }
   .art { position: relative; display: flex; justify-content: center; padding: 20px 10px 34px; }
   .freebie-img { width: 100%; max-width: 400px; height: auto; border: 8px solid #fff; border-bottom-width: 26px; box-shadow: 0 10px 22px rgba(58,42,32,.22); transform: rotate(-2.5deg); background: #fff; }
+  .freebie-img.back { position: absolute; max-width: 340px; width: 80%; top: -6px; right: -4px; transform: rotate(5deg); z-index: 0; }
+  .art .freebie-img:not(.back) { position: relative; z-index: 1; margin-top: 46px; }
+  .tape { z-index: 2; }
+  .welcome-back { margin-top: 20px; }
   .tape { position: absolute; width: 96px; height: 28px; background: rgba(226,169,59,.55); top: 8px; left: 50%; transform: translateX(-50%) rotate(-4deg); border-left: 2px dotted rgba(255,255,255,.6); border-right: 2px dotted rgba(255,255,255,.6); }
   .stamp { position: absolute; right: -6px; bottom: 0; width: 132px; height: 132px; transform: rotate(10deg); filter: drop-shadow(2px 3px 0 var(--ink)); }
   .stamp text { font-family: 'Caveat', cursive; font-weight: 700; fill: var(--ink); }
@@ -161,18 +166,20 @@
   <section class="featured gingham-green" id="free">
     <div class="feat-card">
       <div class="copy">
-        <span class="ribbon">free printable</span>
-        <h2>The Steeple Church</h2>
-        <span class="sub">The Little Paper Christmas Village, No. 1</span>
-        <p>A paper church to color, build and light up. Doors that open, windows that glow over a battery tea light, and a tall clock-tower steeple. Color it together, build it together, and start your own little village. Pop in your email and it lands straight in your inbox.</p>
+        <span class="ribbon">free printable library</span>
+        <h2>The Little Paper Christmas Village</h2>
+        <span class="sub">No. 1 the Steeple Church · No. 2 the Christmas Train</span>
+        <p>A paper church with doors that open and windows that glow, and a little Christmas train with candy cars to fill with treats. Color them together, build them together, and grow your village one piece at a time. Sign up once and you'll get my whole free printable library, plus every new printable as I add it.</p>
         <form class="signup">
           <input type="email" name="email_address" placeholder="Your email" required aria-label="Your email">
-          <button type="submit" class="btn">Send it to me!</button>
+          <button type="submit" class="btn">Send me the printables!</button>
         </form>
         <div class="form-note" aria-live="polite"></div>
+        <a class="btn welcome-back" href="/library/" hidden>Welcome back! Open your library →</a>
       </div>
       <div class="art">
         <span class="tape" aria-hidden="true"></span>
+        <img class="freebie-img back" src="christmas-train-preview.jpg" alt="Cover of The Little Paper Christmas Village No. 2: The Christmas Train" loading="lazy">
         <img class="freebie-img" src="steeple-church-preview.jpg" alt="Cover of The Little Paper Christmas Village, No. 1: The Steeple Church, showing a line-drawn church with a tall clock-tower steeple" loading="lazy">
         <svg class="stamp" viewBox="0 0 140 140" role="img" aria-label="More buildings coming!">
           <defs><path id="ring" d="M70 70m-49 0a49 49 0 1 1 98 0a49 49 0 1 1 -98 0"/></defs>
@@ -221,7 +228,7 @@
           <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#3A2A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M30 6l12 12-16 16-12-12z" fill="#E9A7A0"/><path d="M14 22l-6 6c-3 3-3 8 0 11s8 3 11 0l6-6"/><circle cx="12" cy="36" r="2" fill="#C65D45" stroke="none"/></svg>
           <h3>Holiday crafts</h3>
           <p>Seasonal crafts tiny hands can actually do. First up: the paper Christmas village.</p>
-          <a class="soon" href="#free">get the Steeple Church →</a>
+          <a class="soon" href="#free">get the Christmas village →</a>
         </div>
       </div>
       <div class="card c2">
@@ -230,7 +237,7 @@
           <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#3A2A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14l9 6 7-6 7 6 9-6" /><path d="M17 20c-4 0-6 3-6 6s2 6 6 6 6-3 6-6"/><circle cx="14" cy="34" r="5" fill="#E9A7A0"/><circle cx="34" cy="34" r="5" fill="#E9A7A0"/><path d="M18 31l12-15M30 31L18 16"/><path d="M28 40h14M28 44h10" stroke="#3F7D54"/></svg>
           <h3>Cut and build</h3>
           <p>Printable paper houses, villages and playthings to color, cut out and build together.</p>
-          <a class="soon" href="#free">start with the Steeple Church →</a>
+          <a class="soon" href="#free">the church and the train →</a>
         </div>
       </div>
       <div class="card c3">
@@ -312,6 +319,17 @@
   // ============================================================
   const KIT_FORM_ID = "10282529";
 
+  // Returning subscribers (they've opened the library on this device) skip the form.
+  let returning = false;
+  try { returning = localStorage.getItem('mrj_library') === '1'; } catch (e) {}
+  if (returning) {
+    document.querySelectorAll('.signup').forEach(form => {
+      form.hidden = true;
+      const back = form.parentElement.querySelector('.welcome-back');
+      if (back) back.hidden = false;
+    });
+  }
+
   document.querySelectorAll('.signup').forEach(form => {
     const note = form.nextElementSibling;
     form.addEventListener('submit', async e => {
@@ -330,7 +348,7 @@
           body: new FormData(form)
         });
         if (!res.ok) throw new Error();
-        note.textContent = "Check your inbox! Click the button in the email and your church downloads right away.";
+        note.textContent = "Check your inbox! Tap the button in the email to open your printable library.";
         form.reset();
       } catch {
         note.textContent = "Something went wrong. Please try again.";
