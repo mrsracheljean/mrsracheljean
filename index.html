@@ -109,7 +109,7 @@
 <style>
   .hero { text-align: center; padding: 84px 0 92px; position: relative; }
   .arch { display: block; width: min(440px, 92%); height: auto; margin: 0 auto -6px; overflow: visible; }
-  .arch text { font-family: 'Caveat', cursive; font-weight: 700; font-size: 40px; fill: var(--leaf); letter-spacing: 1px; }
+  .arch text { font-family: 'Caveat', cursive; font-weight: 700; font-size: 38px; fill: var(--leaf); letter-spacing: 1px; }
   .hero-title { display: flex; align-items: center; justify-content: center; gap: clamp(8px, 3vw, 28px); margin-bottom: 26px; }
   .hero h1 { font-size: clamp(3rem, 8.5vw, 5.6rem); color: var(--ink); }
   .hero h1 .script { display: inline-block; font-size: 1.22em; color: var(--tomato); position: relative; line-height: .9; padding: 0 .06em; }
@@ -121,16 +121,16 @@
   .star:nth-of-type(3) { animation-duration: 4.6s; animation-delay: -3s; }
   .star:nth-of-type(4) { animation-duration: 5.4s; animation-delay: -.8s; }
   @keyframes twinkle { 0%, 100% { transform: rotate(-10deg) scale(1); } 50% { transform: rotate(12deg) scale(1.15) translateY(-6px); } }
-  @media (max-width: 600px) { .star { width: 34px !important; opacity: .9; } .hero { padding: 56px 0 64px; } }
+  @media (max-width: 600px) { .star { width: 34px !important; opacity: .9; } .hero { padding: 56px 0 64px; } .star-tl { top: 6% !important; left: 4% !important; } .star-tr { top: 3% !important; right: 4% !important; } }
 </style>
   <section class="hero">
-    <svg class="star" style="left:6%;top:22%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
-    <svg class="star" style="right:10%;top:12%;width:48px;fill:var(--rose)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
+    <svg class="star star-tl" style="left:6%;top:22%" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
+    <svg class="star star-tr" style="right:10%;top:12%;width:48px;fill:var(--rose)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
     <svg class="star" style="right:5%;top:62%;fill:var(--sky)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
     <svg class="star" style="left:12%;top:72%;width:42px;fill:var(--tomato)" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1l2.6 7.6L22 9.5l-6 4.8 2.2 8L12 17.8 5.8 22.3 8 14.3 2 9.5l7.4-.9z"/></svg>
 
     <svg class="arch" viewBox="0 0 440 110" role="img" aria-label="Cozy crafts for little hands">
-      <path id="arc" d="M30 104 Q220 -4 410 104" fill="none"/>
+      <path id="arc" d="M6 106 Q220 -14 434 106" fill="none"/>
       <text><textPath href="#arc" startOffset="50%" text-anchor="middle">cozy crafts for little hands</textPath></text>
     </svg>
     <div class="hero-title">
@@ -234,7 +234,7 @@
       <div class="card c2">
         <div class="band"></div>
         <div class="body">
-          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#3A2A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 14l9 6 7-6 7 6 9-6" /><path d="M17 20c-4 0-6 3-6 6s2 6 6 6 6-3 6-6"/><circle cx="14" cy="34" r="5" fill="#E9A7A0"/><circle cx="34" cy="34" r="5" fill="#E9A7A0"/><path d="M18 31l12-15M30 31L18 16"/><path d="M28 40h14M28 44h10" stroke="#3F7D54"/></svg>
+          <svg class="icon" viewBox="0 0 48 48" fill="none" stroke="#3A2A20" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 24L18 12l13 12v16H5z" fill="#E9A7A0"/><path d="M14 40v-8h8v8" fill="#FFFBF0"/><path d="M2 44h30" stroke="#3F7D54" stroke-dasharray="3 3"/><circle cx="35" cy="33" r="3.5" fill="#E2A93B"/><circle cx="44" cy="33" r="3.5" fill="#E2A93B"/><path d="M36.5 30L45 11M42.5 30L34 11"/></svg>
           <h3>Cut and build</h3>
           <p>Printable paper houses, villages and playthings to color, cut out and build together.</p>
           <a class="soon" href="#free">the church and the train →</a>
